@@ -1,0 +1,208 @@
+{% comment %}
+Modern Collection Grid
+{% endcomment %}
+
+<section class="collections-wrapper">
+
+  <div class="heading">
+    <h1>Shop By Collection</h1>
+    <p>Discover our premium jewellery collections crafted with elegance.</p>
+  </div>
+
+  <div
+    class="collections-grid {{ section.settings.grid_item_width }}"
+    style="--grid-gap: {{ section.settings.grid_gap }}px;"
+  >
+
+    {% for collection in collections %}
+
+      <a href="{{ collection.url }}" class="collection-card">
+
+        <div class="image-wrapper">
+
+          {% if collection.featured_image %}
+            {% render 'image',
+              image: collection.featured_image,
+              class: 'collection-image',
+              width: 700,
+              height: 700,
+              crop: 'center'
+            %}
+          {% endif %}
+
+          <div class="overlay">
+
+            <h2>{{ collection.title }}</h2>
+
+            {% if collection.description != blank %}
+              <p>
+                {{ collection.description | strip_html | truncatewords: 15 }}
+              </p>
+            {% endif %}
+
+            <span class="btn">
+              Explore Collection →
+            </span>
+
+          </div>
+
+        </div>
+
+      </a>
+
+    {% endfor %}
+
+  </div>
+
+</section>
+
+{% stylesheet %}
+
+.collections-wrapper{
+padding:60px 5%;
+}
+
+.heading{
+text-align:center;
+margin-bottom:50px;
+}
+
+.heading h1{
+font-size:42px;
+font-weight:700;
+margin-bottom:10px;
+}
+
+.heading p{
+font-size:18px;
+color:#777;
+}
+
+.collections-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:var(--grid-gap);
+}
+
+.collection-card{
+text-decoration:none;
+overflow:hidden;
+border-radius:18px;
+background:#fff;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+transition:.4s;
+}
+
+.collection-card:hover{
+transform:translateY(-8px);
+}
+
+.image-wrapper{
+position:relative;
+overflow:hidden;
+}
+
+.collection-image{
+width:100%;
+height:420px;
+object-fit:cover;
+transition:.6s;
+}
+
+.collection-card:hover .collection-image{
+transform:scale(1.08);
+}
+
+.overlay{
+position:absolute;
+left:0;
+right:0;
+bottom:0;
+padding:25px;
+background:linear-gradient(to top,rgba(0,0,0,.8),transparent);
+color:#fff;
+}
+
+.overlay h2{
+font-size:28px;
+margin-bottom:8px;
+}
+
+.overlay p{
+font-size:15px;
+line-height:24px;
+opacity:.9;
+margin-bottom:18px;
+}
+
+.btn{
+display:inline-block;
+padding:12px 24px;
+background:white;
+color:black;
+border-radius:40px;
+font-weight:600;
+transition:.3s;
+}
+
+.collection-card:hover .btn{
+background:#d4af37;
+color:white;
+}
+
+@media(max-width:768px){
+
+.heading h1{
+font-size:32px;
+}
+
+.heading p{
+font-size:15px;
+}
+
+.collection-image{
+height:300px;
+}
+
+}
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Modern Collections Grid",
+  "settings": [
+    {
+      "type": "select",
+      "id": "grid_item_width",
+      "label": "Card Size",
+      "options": [
+        {
+          "value": "compact",
+          "label": "Compact"
+        },
+        {
+          "value": "full",
+          "label": "Large"
+        }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "label": "Grid Gap",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    }
+  ],
+  "presets": [
+    {
+      "name": "Modern Collections Grid"
+    }
+  ]
+}
+{% endschema %}
